@@ -76,6 +76,31 @@ public class ApplicationExampleTest {
         );
     }
 
+    @DisplayName("Is grade greater")
+    @Test
+    void isGrateGreaterStudentGrades(){
+        //assertTrue(studentGrades.isGradeGreater(15,18), "should be true");
+        assertTrue(studentGrades.isGradeGreater(18,15), "should be true");
+    }
+
+    @DisplayName("Is grade greater false")
+    @Test
+    void isGrateGreaterStudentGradesAssertFalse(){
+        //assertFalse(studentGrades.isGradeGreater(18,15), "should be false");
+        assertFalse(studentGrades.isGradeGreater(15,18), "should be false");
+    }
+
+    @DisplayName("Check Null for student grade")
+    @Test
+    public void checkNullForStudentGrades(){
+
+        assertNotNull(
+                studentGrades.checkNull(student.getStudentGrades().getMathGradeResults()),
+                "should not be null"
+        );
+    }
+
+
 
 
 }
