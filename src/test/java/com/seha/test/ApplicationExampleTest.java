@@ -4,13 +4,18 @@ package com.seha.test;
 import com.seha.component.MvcTestingExampleApplication;
 import com.seha.component.models.CollegeStudent;
 import com.seha.component.models.StudentGrades;
+
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import java.util.Arrays;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest(classes = MvcTestingExampleApplication.class)
 public class ApplicationExampleTest {
@@ -52,11 +57,24 @@ public class ApplicationExampleTest {
 
     }
 
+    @DisplayName("Add grade results for student grades")
     @Test
-    void basicTest(){}
+    void addGradeResultForStudentGrades(){
 
+        assertEquals(44.25, studentGrades.addGradeResultsForSingleClass(
+           student.getStudentGrades().getMathGradeResults())
+        );
+    }
 
+    @DisplayName("Add grade results for student grades not equal")
+    @Test
+    void addGradeResultForStudentGradeNotEqual(){
+        /* assertNotEquals(44.25, studentGrades.addGradeResultsForSingleClass( student.getStudentGrades().getMathGradeResults()));*/
 
+        assertNotEquals(0, studentGrades.addGradeResultsForSingleClass(
+                student.getStudentGrades().getMathGradeResults())
+        );
+    }
 
 
 
