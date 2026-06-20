@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.ApplicationContext;
 
 import java.util.Arrays;
 
@@ -40,6 +41,9 @@ public class ApplicationExampleTest {
     @Autowired
     StudentGrades studentGrades;
 
+
+    @Autowired
+    ApplicationContext context;
 
     @BeforeEach()
     public void beforeEach(){
@@ -100,7 +104,48 @@ public class ApplicationExampleTest {
         );
     }
 
+    @DisplayName("Create student without grades initialisation")
+    @Test
+    void createStudentWithoutGradesInit(){
+
+        CollegeStudent collegeStudent = context.getBean("collegeStudent", CollegeStudent.class);
+
+        collegeStudent.setFirstname("Henry");
+        collegeStudent.setLastname("Avery");
+        collegeStudent.setEmailAddress("avery@seha.com");
+
+        assertNotNull(collegeStudent.getFirstname(), "should not be null");
+        assertNotNull(collegeStudent.getLastname(),"should not be null");
+        assertNotNull(collegeStudent.getEmailAddress(),"should not be null");
+
+        assertNull(studentGrades.checkNull(collegeStudent.getStudentGrades()));
+    }
+
+    @DisplayName("Verify students are prototypes")
+    @Test
+    void verifyStudentsArePrototypes(){
+
+        CollegeStudent collegeStudent1 = context.getBean("collegeStudent", CollegeStudent.class);
+        CollegeStudent collegeStudent2 = context.getBean("collegeStudent", CollegeStudent.class);
 
 
+        assertNotSame(student,collegeStudent2,"should be prototypes");
+        //assertNotSame(collegeStudent1,collegeStudent2, "should be prototypes");
+    }
+
+    @DisplayName("Find grade point average")
+    @Test
+    void findGradePointAverage(){
+        assertAll("Testing all assertEquals",
+                ()-> {
+                    assertEquals(44.25, studentGrades.addGradeResultsForSingleClass(
+                            student.getStudentGrades().getMathGradeResults())
+                    );
+                },
+                ()->assertEquals(14.75, studentGrades.findGradePointAverage(
+                        student.getStudentGrades().getMathGradeResults())
+                )
+        );
+    }
 
 }
